@@ -75,9 +75,9 @@
     </fieldset>
     <fieldset>
       <legend>Trees</legend>
-      <label>Line in the tree crowns at most <span><input type="number" id="maxTrees" value="" step="0.1" min="0" max="1"></span></label>
+      <label>Line in the trees at most <span><input type="number" id="maxTrees" value="" step="0.1" min="0" max="1"></span></label>
       <label class="check"><input type="checkbox" id="lidarOnly"> Only lines checked with lidar</label>
-      <div class="muted">Share of the line in the tree crowns: where trees or brush (3 m+) come within 2 m of the sagging line, down to their estimated lowest branches (none for trees up to 10 m, 15 m up for a 40 m fir). A low line under tall trees doesn't count. The line must also be out of the crowns 10 m from each anchor (or 3 m to its side). From USGS lidar (2 m) or Washington DNR lidar (about 1 m) where there is some, else Meta's canopy model (1 m, estimated from satellite images, less exact).</div>
+      <div class="muted">Share of the line where trees or brush (3 m+) come within 2 m of the sagging line: from USGS lidar (2 m) or Washington DNR lidar (about 1 m) where there is some, else Meta's canopy model (1 m, estimated from satellite images, less exact).</div>
     </fieldset>
     <details id="funnelBox"><summary class="muted">How the list was narrowed</summary><div id="funnel" class="muted"></div></details>
 
@@ -179,9 +179,7 @@ function popup(f) {
     ['Land', p.landA === p.landB ? p.landA : `${p.landA} / ${p.landB}`],
     ['Areas', (p.units || '—') + (p.designations ? ` <span style="color:#888">(${p.designations})</span>` : '')],
     ['Owner', p.ownerA == null ? '—' : (p.ownerA === p.ownerB ? p.ownerA : `${p.ownerA} / ${p.ownerB}`)],
-    ['Trees', p.treeFraction == null ? 'unknown' : `${pct(p.treeFraction)} of the line in the crowns` +
-      (p.underTrees ? `, ${pct(p.underTrees)} under them` : '') + ` (${canopySource(p.canopy)})` +
-      (p.anchorTrees ? `<br>Anchors: ${p.anchorTrees}` : '')],
+    ['Trees', p.treeFraction == null ? 'unknown' : `${pct(p.treeFraction)} of the line in the trees (${canopySource(p.canopy)})`],
     ['Approach', `${fmtM(p.approachM)} from the nearest road or trail` + (p.crosses ? `; crosses a ${p.crosses}` : '')],
     ['Camping', p.camping || '?'],
     ['Lake', water(p.lakeM, p.lakeDesc, p.lakeBelowM)],
@@ -258,7 +256,7 @@ function render() {
     const li = document.createElement('li');
     li.innerHTML = `<b>#${p.rank}</b> ${p.lengthM} m long, ${p.maxExposureM} m high` +
       `<div class="muted">${p.landA}${p.landB !== p.landA ? ' / ' + p.landB : ''} · ` +
-      (p.treeFraction == null ? '' : `${pct(p.treeFraction)} in crowns · `) +
+      (p.treeFraction == null ? '' : `${pct(p.treeFraction)} in trees · `) +
       `${fmtM(p.approachM ?? p.roadM)} to a road/trail</div>`;
     li.onclick = () => {
       const c = f.geometry.coordinates;
